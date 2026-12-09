@@ -12,3 +12,5 @@ backend/.env
 
 # Generated storage files
 backend/storage/
+
+README.md
