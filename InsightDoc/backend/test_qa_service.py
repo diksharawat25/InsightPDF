@@ -3,7 +3,6 @@ from qa_service import answer_question
 from retrieval_service import search_chunks
 
 
-# Different types of questions to test RAG
 test_questions = [
     "What is the main topic of this document?",
     "What technologies are used in this project?",
@@ -18,7 +17,6 @@ for question in test_questions:
     print("\n" + "=" * 60)
     print("QUESTION:", question)
 
-    # Step 1: Retrieve relevant chunks
     retrieved_chunks = search_chunks(
         question,
         top_k=3
@@ -35,7 +33,6 @@ for question in test_questions:
         ))
         print("Text:", chunk["text"][:300])
 
-    # Step 2: Generate final answer
     result = answer_question(
         question,
         top_k=3

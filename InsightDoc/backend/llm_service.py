@@ -2,14 +2,10 @@
 from groq import Groq
 from config import get_groq_api_key
 
-
-# Initialize Groq client
 client = Groq(
     api_key=get_groq_api_key()
 )
 
-
-# Generate answer using PDF context
 def generate_response(context, question):
 
     if not context.strip():
@@ -45,19 +41,31 @@ def generate_response(context, question):
     Answer based only on the given context.
     """
 
+
     response = client.chat.completions.create(
         model="openai/gpt-oss-20b",
         messages=[
-            {
-                "role": "system",
-                "content": system_prompt
-            },
-            {
-                "role": "user",
-                "content": user_prompt
-            }
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt}
         ],
-        temperature=0.3
+        temperature=0.3,
+        max_completion_tokens=4096,
+        reasoning_effort="low",
+        include_reasoning=False
     )
 
-    return response.choices[0].message.content
+    choice = response.choices[0]
+
+    if choice.finish_reason == "length":
+        raise ValueError(
+            "LLM response reached token limit. "
+            "Try reducing the input or increasing max_completion_tokens."
+        )
+
+    content = choice.message.content
+
+    if not content:
+        raise ValueError("Groq returned empty content.")
+
+    return content
+

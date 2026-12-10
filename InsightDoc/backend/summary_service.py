@@ -5,11 +5,9 @@ from pathlib import Path
 from llm_service import generate_response
 
 
-# 1. Locate storage directory
 storage_dir = Path(__file__).parent / "storage"
 
 
-# 2. Load saved PDF chunks
 def load_chunks():
 
     chunks_path = storage_dir / "chunks.json"
@@ -33,7 +31,6 @@ def load_chunks():
     return chunks
 
 
-# 3. Divide chunks into batches
 def create_batches(chunks, batch_size=3):
 
     if batch_size < 1:
@@ -50,7 +47,6 @@ def create_batches(chunks, batch_size=3):
     return batches
 
 
-# 4. Prepare context from chunks
 def prepare_context(chunks):
 
     context_parts = []
@@ -68,13 +64,10 @@ def prepare_context(chunks):
     return "\n\n".join(context_parts)
 
 
-# 5. Generate summary for the complete PDF
 def generate_pdf_summary(batch_size=3):
 
-    # Load all document chunks
     chunks = load_chunks()
 
-    # Divide chunks into batches
     batches = create_batches(
         chunks,
         batch_size
@@ -82,7 +75,6 @@ def generate_pdf_summary(batch_size=3):
 
     partial_summaries = []
 
-    # Generate a partial summary for each batch
     for index, batch in enumerate(batches, start=1):
 
         context = prepare_context(batch)
@@ -115,12 +107,10 @@ def generate_pdf_summary(batch_size=3):
             f"Processed batch {index}/{len(batches)}"
         )
 
-    # Combine all partial summaries
     combined_context = "\n\n".join(
         partial_summaries
     )
 
-    # Final structured summary instructions
     final_question = """
     Create a clear and well-organized structured summary
     of the complete uploaded PDF using only the information
@@ -151,7 +141,6 @@ def generate_pdf_summary(batch_size=3):
         question=final_question
     )
 
-    # Collect unique source pages
     source_pages = sorted({
         page
         for chunk in chunks

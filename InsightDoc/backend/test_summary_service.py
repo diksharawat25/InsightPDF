@@ -1,8 +1,6 @@
 
 from summary_service import generate_pdf_summary
 
-
-# Generate structured PDF summary
 result = generate_pdf_summary(batch_size=3)
 
 

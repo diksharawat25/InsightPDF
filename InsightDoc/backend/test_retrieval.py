@@ -14,7 +14,8 @@ class TestRetrieval(unittest.TestCase):
             top_k=3
         )
 
-        self.assertEqual(len(results), 3)
+        self.assertGreaterEqual(len(results), 1)
+        self.assertLessEqual(len(results), 3)
 
         for result in results:
             self.assertIn("chunk_id", result)

@@ -1,8 +1,6 @@
 
 from llm_service import generate_response
 
-
-# Sample PDF context
 context = """
 Machine Learning is a branch of Artificial Intelligence.
 
@@ -13,16 +11,10 @@ Common applications include recommendation systems,
 fraud detection and image recognition.
 """
 
-
-# User question
 question = "Who invented Machine Learning?"
 
-
-# Generate answer
 answer = generate_response(context, question)
 
-
-# Display result
 print("\nPDF Context:")
 print(context)
 

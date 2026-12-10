@@ -3,13 +3,11 @@ import numpy as np
 from pathlib import Path
 
 
-# 1. Locate storage folder
 storage_dir = Path(__file__).parent / "storage"
 
-# 2. Load saved embeddings
+
 embeddings = np.load(storage_dir / "embeddings.npy")
 
-# 3. Load saved chunks
 with open(
     storage_dir / "chunks.json",
     "r",
@@ -18,7 +16,6 @@ with open(
     chunks = json.load(file)
 
 
-# 4. Display loaded data
 print("Embeddings loaded successfully!")
 print("Embedding shape:", embeddings.shape)
 

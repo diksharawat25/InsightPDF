@@ -1,7 +1,6 @@
 
 from quiz_service import generate_quiz, evaluate_quiz
 
-# Generate 5 questions from the uploaded PDF
 quiz = generate_quiz(num_questions=5)
 
 print("\n========== GENERATED QUIZ ==========")
@@ -14,7 +13,6 @@ for question in quiz["questions"]:
         print(f"{key}. {value}")
 
 
-# Collect answers from the user
 user_answers = {}
 
 print("\n========== SUBMIT YOUR ANSWERS ==========")
@@ -30,7 +28,6 @@ for question in quiz["questions"]:
     user_answers[number] = answer
 
 
-# Evaluate answers
 result = evaluate_quiz(quiz, user_answers)
 
 print("\n========== QUIZ RESULT ==========")

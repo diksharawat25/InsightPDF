@@ -78,7 +78,6 @@ def parse_quiz_response(response):
 
     response = response.strip()
 
-    # Remove JSON code fences if the model returns them.
     response = re.sub(
         r"^```(?:json)?\s*|\s*```$",
         "",
@@ -90,7 +89,6 @@ def parse_quiz_response(response):
         return json.loads(response)
 
     except json.JSONDecodeError:
-        # Try extracting the JSON object from extra text.
         start = response.find("{")
         end = response.rfind("}")
 
@@ -204,7 +202,6 @@ def generate_quiz(num_questions=10):
 
     validate_questions(questions, num_questions)
 
-    # Keep correct answers separate from questions shown to the user.
     answer_key = []
 
     user_questions = []

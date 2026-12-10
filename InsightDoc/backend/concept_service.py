@@ -43,17 +43,24 @@ def prepare_context(chunks):
     return "\n\n".join(context_parts)
 
 
+
 def parse_json_response(response):
+
+    if not isinstance(response, str) or not response.strip():
+        raise ValueError(
+            "LLM returned an empty response. "
+            "Check the LLM response or API request."
+        )
 
     response = response.strip()
 
-    # Remove JSON code fences if returned by the LLM.
+
     response = re.sub(
         r"^```(?:json)?\s*|\s*```$",
         "",
         response,
         flags=re.IGNORECASE
-    )
+    ).strip()
 
     try:
         return json.loads(response)
@@ -64,15 +71,19 @@ def parse_json_response(response):
         end = response.rfind("}")
 
         if start == -1 or end == -1:
-            raise ValueError("LLM did not return valid JSON.")
+            raise ValueError(
+                "LLM response does not contain a JSON object. "
+                f"Response received: {response[:500]!r}"
+            )
 
         try:
             return json.loads(response[start:end + 1])
 
         except json.JSONDecodeError as error:
             raise ValueError(
-                "Could not parse concept JSON response."
+                f"Invalid JSON returned by LLM: {error}"
             ) from error
+
 
 
 def validate_concepts(concepts, available_pages):
